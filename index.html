@@ -83,7 +83,7 @@
       padding-top: 20px;
     }
     .hero .label {
-      font-size: 0.75rem;
+      font-size: 0.9rem;
       letter-spacing: 0.3em;
       text-transform: uppercase;
       color: var(--muted);
@@ -143,7 +143,7 @@
     .frase p {
       font-family: 'Playfair Display', serif;
       font-style: italic;
-      font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+      font-size: clamp(1.35rem, 5.5vw, 1.8rem);
       line-height: 1.65;
       color: var(--text);
       max-width: 560px;
@@ -270,7 +270,7 @@
     #msg-final p {
       font-family: 'Playfair Display', serif;
       font-style: italic;
-      font-size: clamp(1.3rem, 4vw, 1.9rem);
+      font-size: clamp(1.6rem, 6vw, 2.2rem);
       color: var(--accent);
       line-height: 1.6;
       text-shadow: 0 0 40px var(--glow);
@@ -506,7 +506,7 @@
 
   <!-- FRASE 2 -->
   <div class="block frase" id="b3">
-    <p>incrível por ser independente.</p>
+    <p>Incrível pelo jeito que você é, determinada, confiante, independente e sempre busca conhecer mais. Até mesmo sua falta de coordenação é incrível.</p>
   </div>
 
   <!-- GIF 2 -->
@@ -517,7 +517,7 @@
 
   <!-- FRASE 3 -->
   <div class="block frase" id="b5">
-    <p>incrível pela confiança e determinação que tem.</p>
+    <p>Incrível pela devoção que tem por Deus. Seja cantando com sua linda voz, dando a palavra, participando dos projetos da igreja e querendo espalhar a palavra.</p>
   </div>
 
   <!-- IMAGEM 1 -->
@@ -528,7 +528,7 @@
 
   <!-- FRASE 4 -->
   <div class="block frase" id="b7">
-    <p>incrível por me surpreender, na sua voz cantando, sua inteligência, maturidade, das vezes quando do nada você me mandava mensagem e apagava no começo (eu realmente ficava louco).</p>
+    <p>Você é incrivel por todas essas coisas, e muitos podem ter essas qualidades, mas eles não são você. Todos nós temos defeitos, mas eu só enxergo qualidades em você.</p>
   </div>
 
   <!-- IMAGEM 2 -->
@@ -539,7 +539,9 @@
 
   <!-- FRASE 5 -->
   <div class="block frase" id="b9">
-    <p>Você é uma pessoa especial e que gosto muito. desculpe se eu não me abro muito, mas não é que eu não confie em você. Eu realmente não sei me expressar, mas sei o que sinto por você. Fiz tudo isso apenas pra deixar você alegre e eu espero ter tido exito.</p>
+    <p>Você é uma pessoa especial e que gosto muito, e eu tenho curiosidade e interesse sobre você sim. </p> 
+    
+    <p><br>Fiz tudo isso apenas pra deixar você alegre e eu espero ter tido êxito.</p>
     
     <p><br>Sempre que você precisar de oração, conversa, desabafo, eu vou fazer isso contente. A gente se conhece a pouco tempo, mas eu já considero muito.</p>
   </div>
@@ -548,7 +550,7 @@
   <div class="block frase" id="b_bencao">
     <p>Que Deus te abençoe, te capacite e guie nos caminhos corretos. Você merece apenas o melhor.</p>
     <br>
-    <p style="font-size: clamp(1.4rem, 5vw, 2rem); color: var(--accent);"><br>Feliz Aniversário 💙</p>
+    <p style="font-size: clamp(1.7rem, 6.5vw, 2.4rem); color: var(--accent);"><br>Feliz Aniversário 💙</p>
   </div>
 
   <!-- BOTÃO + MENSAGEM FINAL -->
@@ -573,8 +575,9 @@
 
     <div id="msg-final">
       <p>
-        Eu posso ter te derrubado, e tentar derrubar de novo. Mas você me derrubou primeiro quando peguei na sua mão. Quero sempre pegar nela se possível, acho que não só ela... 💙
+        Eu posso ter te derrubado, e tentar derrubar de novo. Mas você me derrubou primeiro quando peguei na sua mão. Quero sempre pegar nela se possível... 
       </p>
+      <p>foi mal, pesei o clima</p>
     </div>
   </div>
 
@@ -582,7 +585,7 @@
 
 <script>
   /* ── Sistema de senha ── */
-  const SENHA_CORRETA = 'meupcdfavorito';
+  const SENHA_CORRETA = 'james';
 
   (function checarAcesso() {
     if (localStorage.getItem('aniversario_acesso') === 'sim') {
@@ -628,10 +631,9 @@
 
   function ativarRing() {
     const circle = document.querySelector('#btn-final .vonce-circle');
-    if (circle) circle.style.animation = 'none'; // reset
+    if (circle) circle.style.animation = 'none';
     const pseudo = document.querySelector('#btn-final .vonce-circle');
     if (pseudo) {
-      // inject a live style rule for the ::before pseudo-element
       const style = document.createElement('style');
       style.id = 'ring-active';
       style.textContent = '#btn-final .vonce-circle::before { animation: ring-pulse 2s ease-out infinite !important; }';
@@ -697,7 +699,6 @@
     msg.style.display = 'block';
     barWrap.style.display = 'block';
 
-    // Animar barra regressiva
     requestAnimationFrame(() => {
       bar.style.transform = 'scaleX(0)';
     });
@@ -708,7 +709,6 @@
       barWrap.style.transition = 'opacity 1s ease';
       barWrap.style.opacity = '0';
       setTimeout(() => {
-        // Salvar no localStorage ANTES de trocar o estado visual
         localStorage.setItem('aniversario_msg_lida', 'sim');
         mostrarExcluida();
       }, 1000);
@@ -779,7 +779,7 @@
     class Particle {
       constructor(x, y, type) {
         this.x = x; this.y = y;
-        this.type = type; // 'spell' | 'spark'
+        this.type = type;
         this.vx = (Math.random() - 0.5) * (type === 'spell' ? 2.5 : 4);
         this.vy = (Math.random() - 0.5) * (type === 'spell' ? 2.5 : 4) - 1;
         this.life = 1;
@@ -805,7 +805,6 @@
           ctx.beginPath();
           ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
           ctx.fill();
-          // small star trails
           ctx.fillRect(this.x - 1, this.y - this.size * 2, 2, this.size * 1.5);
           ctx.fillRect(this.x - this.size * 2, this.y - 1, this.size * 1.5, 2);
         } else {
@@ -846,7 +845,6 @@
           ctx.lineTo(x2, y2);
         });
         ctx.stroke();
-        // thinner bright core
         ctx.strokeStyle = 'rgba(220,240,255,0.9)';
         ctx.lineWidth = 0.5;
         ctx.shadowBlur = 4;
@@ -860,18 +858,13 @@
       }
     }
 
-    // Spawn effects when a .block becomes visible
     const blockObserver = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (!e.isIntersecting) return;
         const rect = e.target.getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
-
-        // spell burst at block center
         for (let i = 0; i < 18; i++) particles.push(new Particle(cx, cy, 'spell'));
-
-        // random lightning bolt
         if (Math.random() > 0.4) {
           lightnings.push(new Lightning(cx + (Math.random()-0.5)*120));
         }
@@ -880,7 +873,6 @@
 
     document.querySelectorAll('.block').forEach(b => blockObserver.observe(b));
 
-    // Render loop
     function loop() {
       ctx.clearRect(0, 0, W, H);
       for (let i = particles.length - 1; i >= 0; i--) {
